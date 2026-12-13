@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kazide | Ceará Academy MTA e CJ Store</title>
+<meta name="description" content="Kazide: lives de MTA no TikTok, vídeos no YouTube e o servidor Ceará Academy de MTA:San Andreas. Copie o IP e entre. CJ Store: mods para GTA SA, comunidade no Discord.">
+<meta name="theme-color" content="#04061f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://kazide.live/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Kazide">
+<meta property="og:url" content="https://kazide.live/">
+<meta property="og:title" content="Kazide | Ceará Academy MTA e CJ Store">
+<meta property="og:description" content="Lives de MTA no TikTok, vídeos no YouTube e o servidor Ceará Academy. Copie o IP e entre.">
+<meta property="og:image" content="https://kazide.live/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mascote do Kazide, criador de conteúdo de MTA:San Andreas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kazide | Ceará Academy MTA e CJ Store">
+<meta name="twitter:description" content="Lives de MTA no TikTok, vídeos no YouTube e o servidor Ceará Academy.">
+<meta name="twitter:image" content="https://kazide.live/og.jpg">
+
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<script>
+/* Classes no <html>, antes da primeira pintura:
+   js   = script rodando
+   anim = movimento liberado (sem prefers-reduced-motion)
+   rv   = entradas coreografadas ligadas (esconde os elementos até a cena entrar).
+          Se o app.js não confirmar em 3 s (falhou ao carregar), rv sai e tudo aparece.
+   gl / sem-gl = a cena 3D subiu / não subiu (aí entram o logo e a nebulosa em CSS). */
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  setTimeout(function () { if (!window.__kzgl) d.classList.add("sem-gl"); }, 4000);
+  var reduz = false;
+  try { reduz = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduz = true; }
+  if (reduz) return;
+  d.classList.add("anim");
+  if ("IntersectionObserver" in window && "animate" in Element.prototype) {
+    d.classList.add("rv");
+    setTimeout(function () { if (!window.__kz) d.classList.remove("rv"); }, 3000);
+  }
+})();
+</script>
+<script src="mascote-dados.js" defer></script>
+<script src="cena.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- céu de reserva (só aparece sem WebGL) e o palco 3D: um único canvas para a página toda (cena.js) -->
+<div class="ceu" aria-hidden="true">
+  <div class="nebulosa n1"></div>
+  <div class="nebulosa n2"></div>
+  <div class="nebulosa n3"></div>
+</div>
+<canvas class="cena" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.7-3 3.4-2.5V9.7c-3.5-.5-6.5 2.2-6.5 5.6 0 3.3 2.8 5.7 5.7 5.7 3.1 0 5.7-2.6 5.7-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5Z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8.5 8.5h11v11h-11zM15.5 8.5v-4h-11v11h4"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18v11H3zM8 20h8M12 15.5V20"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5Z"/></symbol>
+</svg>
+
+<a class="pular" href="#servidor">Pular para o servidor</a>
+
+<header class="topo">
+  <a class="topo-marca" href="#inicio" aria-label="Kazide, início">KAZIDE</a>
+  <nav class="topo-nav" aria-label="Seções">
+    <ul role="list">
+      <li><a href="#servidor">Servidor</a></li>
+      <li><a href="#loja">CJ Store</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+<!-- Início: link-in-bio. O mascote é esculpido pelo cena.js a partir do logo do canal. -->
+<section class="hero" id="inicio" aria-labelledby="t-hero" data-cena>
+  <div class="hero-pin">
+  <div class="hero-col">
+    <div class="hero-cartaz">
+      <div class="escultura escultura-hero" data-forma="mascote">
+        <img class="reserva" src="art/logo-kazide.webp" width="320" height="320" alt="Mascote do Kazide: bigode branco, camisa florida e boné de hélice" decoding="async">
+      </div>
+      <h1 id="t-hero" class="hero-nome"><span class="sr-only">KAZIDE</span><span class="letras" aria-hidden="true"><i>K</i><i>A</i><i>Z</i><i>I</i><i>D</i><i>E</i></span></h1>
+      <p class="hero-handle rv">@kazide.live · lives de MTA</p>
+      <a class="pilula rv" href="https://www.tiktok.com/@kazide.live" data-ao-vivo hidden>Ao vivo</a>
+    </div>
+
+    <ul class="links" role="list" aria-label="Links do Kazide">
+      <li class="rv rv-3d">
+        <button class="link link-primario" type="button" data-copiar="academy" data-cor="#38bdf8">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+          <span class="link-texto">
+            <span class="btn-rotulo">Copiar IP do Ceará Academy</span>
+            <code class="link-sub" data-cmd="academy">connect 185.115.161.171 22003</code>
+          </span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+        </button>
+      </li>
+      <li class="rv rv-3d">
+        <a class="link" href="https://discord.gg/8U29Abqts" data-cor="#7c86ff">
+          <svg class="ico ico-discord" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+          <span class="link-texto"><span class="btn-rotulo">Discord do Ceará Academy</span></span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li class="rv rv-3d">
+        <a class="link" href="https://discord.gg/3efXXY32Xk" data-loja data-cor="#b06bff">
+          <svg class="ico ico-discord" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+          <span class="link-texto"><span class="btn-rotulo">Discord da CJ Store</span></span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <!-- aparece quando IP_CJ estiver preenchido no app.js -->
+      <li class="rv rv-3d" data-so-com="cj" hidden>
+        <button class="link" type="button" data-copiar="cj">
+          <svg class="ico ico-sol" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+          <span class="link-texto">
+            <span class="btn-rotulo">Copiar IP do servidor CJ Store</span>
+            <code class="link-sub" data-cmd="cj"></code>
+          </span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+        </button>
+      </li>
+      <!-- aparece quando CJ_TATICOS estiver preenchido: link (http/mtasa) ou comando para copiar -->
+      <li class="rv rv-3d" data-so-com="taticos" hidden>
+        <a class="link" href="#" data-taticos-link hidden>
+          <svg class="ico ico-verde" aria-hidden="true" focusable="false"><use href="#i-pc"/></svg>
+          <span class="link-texto"><span class="btn-rotulo">Servidor CJ Táticos</span></span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg>
+        </a>
+        <button class="link" type="button" data-copiar="taticos" data-taticos-copiar hidden>
+          <svg class="ico ico-verde" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+          <span class="link-texto">
+            <span class="btn-rotulo">Servidor CJ Táticos</span>
+            <code class="link-sub" data-cmd="taticos"></code>
+          </span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+        </button>
+      </li>
+      <li class="rv rv-3d">
+        <a class="link" href="https://www.tiktok.com/@kazide.live" data-tiktok data-cor="#fe2c55">
+          <svg class="ico ico-tiktok" aria-hidden="true" focusable="false"><use href="#i-tiktok"/></svg>
+          <span class="link-texto"><span class="btn-rotulo">Lives no TikTok</span></span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+      <li class="rv rv-3d">
+        <a class="link" href="https://www.youtube.com/@KAZIDE" data-cor="#ff0033">
+          <svg class="ico ico-youtube" aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg>
+          <span class="link-texto"><span class="btn-rotulo">YouTube</span></span>
+          <svg class="ico link-seta" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg>
+        </a>
+      </li>
+    </ul>
+
+    <a class="hero-role rv" href="#servidor"><span>Como entrar no servidor</span><i aria-hidden="true"></i></a>
+  </div>
+  </div>
+</section>
+
+<!-- Ceará Academy: como entrar -->
+<section class="secao academy" id="servidor" aria-labelledby="t-servidor" data-cena>
+  <div class="escultura" data-forma="tecla" aria-hidden="true"></div>
+  <div class="secao-corpo">
+  <div class="secao-cabeca">
+    <h2 id="t-servidor" class="titulo"><span class="ln"><span>Ceará</span></span><span class="ln"><span><em>Academy</em></span></span></h2>
+    <p class="secao-texto rv">Servidor de MTA:San Andreas. Um comando no F8 e você está dentro.</p>
+  </div>
+
+  <div class="palco">
+    <div class="console tilt arte" id="console" data-tilt>
+      <button class="console-btn" type="button" data-copiar="academy" aria-describedby="console-dica">
+        <span class="console-barra" aria-hidden="true">
+          <span class="console-luzes"><i></i><i></i><i></i></span>
+          <span>console · F8</span>
+          <span class="console-copiar"><svg class="ico" focusable="false"><use href="#i-copy"/></svg><span class="btn-rotulo">Copiar</span></span>
+        </span>
+        <span class="console-linha"><span class="sr-only">Copiar comando: </span><span class="console-prompt" aria-hidden="true">&gt;</span> <code data-cmd="academy" data-scramble>connect 185.115.161.171 22003</code><i class="cursor-txt" aria-hidden="true"></i></span>
+      </button>
+    </div>
+  </div>
+  <p class="sr-only" id="console-dica">Toque para copiar o comando.</p>
+
+  <ol class="passos" role="list" aria-label="Como entrar no servidor">
+    <li class="passo rv rv-3d">
+      <span class="passo-n" aria-hidden="true">01</span>
+      <h3>Instale o MTA</h3>
+      <p>Precisa do GTA San Andreas no PC. Baixe em <a href="https://multitheftauto.com/">multitheftauto.com</a>.</p>
+    </li>
+    <li class="passo rv rv-3d">
+      <span class="passo-n" aria-hidden="true">02</span>
+      <h3>Abra e aperte <kbd>F8</kbd></h3>
+      <p>O F8 abre o console do jogo.</p>
+    </li>
+    <li class="passo rv rv-3d">
+      <span class="passo-n" aria-hidden="true">03</span>
+      <h3>Cole e dê <kbd>Enter</kbd></h3>
+      <p>Pronto, você está no servidor.</p>
+    </li>
+  </ol>
+
+  <a class="link-pc rv" href="mtasa://185.115.161.171:22003" data-mtasa>
+    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pc"/></svg>
+    Abrir no MTA (PC)
+  </a>
+  </div>
+</section>
+
+<!-- CJ Store: convite do Discord. O link vem de LOJA_URL no app.js. -->
+<section class="secao loja" id="loja" aria-labelledby="t-loja" data-cena>
+  <div class="escultura" data-forma="carro" aria-hidden="true"></div>
+  <div class="secao-corpo">
+    <div class="secao-cabeca">
+      <h2 id="t-loja" class="titulo"><span class="ln"><span>CJ <em>Store</em></span></span></h2>
+      <p class="secao-texto rv">Mods para GTA San Andreas: carros, motos e roupas.</p>
+    </div>
+    <a class="btn btn-claro rv" href="https://discord.gg/3efXXY32Xk" data-loja data-magnetico data-cor="#b06bff">
+      <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+      <span class="btn-rotulo">Entrar na CJ Store</span>
+    </a>
+  </div>
+</section>
+
+<!-- Vídeos -->
+<section class="secao videos" id="videos" aria-labelledby="t-videos" data-cena>
+  <div class="escultura" data-forma="play" aria-hidden="true"></div>
+  <div class="secao-corpo">
+  <div class="secao-cabeca">
+    <h2 id="t-videos" class="titulo"><span class="ln"><span>Últimos</span></span><span class="ln"><span><em>vídeos</em></span></span></h2>
+  </div>
+  <ul class="lista-videos" role="list" aria-label="Vídeos recentes">
+    <li class="rv rv-3d">
+      <a class="video" href="https://www.youtube.com/watch?v=JnTheHQOMWE">
+        <span class="video-capa">
+          <img src="https://i.ytimg.com/vi/JnTheHQOMWE/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+          <svg class="video-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+        </span>
+        <span class="video-titulo">Explodi o carro forte no novo servidor de MTA Academy (Ep. 2)</span>
+      </a>
+    </li>
+    <li class="rv rv-3d">
+      <a class="video" href="https://www.youtube.com/watch?v=1sdajXksNoU">
+        <span class="video-capa">
+          <img src="https://i.ytimg.com/vi/1sdajXksNoU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+          <svg class="video-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+        </span>
+        <span class="video-titulo">Novo servidor de MTA Academy pra PC fraco: comecei do zero (Ep. 1)</span>
+      </a>
+    </li>
+    <li class="rv rv-3d">
+      <a class="video" href="https://www.youtube.com/watch?v=26oZiUe-S18">
+        <span class="video-capa">
+          <img src="https://i.ytimg.com/vi/26oZiUe-S18/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+          <svg class="video-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+        </span>
+        <span class="video-titulo">Novo servidor estilo FiveM com orgs e corps grátis</span>
+      </a>
+    </li>
+  </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="escultura escultura-nome" data-forma="nome"><p class="rodape-marca">KAZIDE</p></div>
+  <p class="rodape-legal">© <span data-ano>2026</span> Kazide. Site independente, sem afiliação com a Rockstar Games nem com a equipe do Multi Theft Auto (MTA).</p>
+</footer>
+
+<div class="barra" id="barra" hidden>
+  <button class="btn btn-primario" type="button" data-copiar="academy">
+    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+    <span class="btn-rotulo">Copiar IP</span>
+  </button>
+  <a class="btn btn-linha" href="https://discord.gg/8U29Abqts">
+    <svg class="ico ico-discord" aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>
+    <span class="btn-rotulo">Discord</span>
+  </a>
+</div>
+
+<div class="grao" aria-hidden="true"></div>
+<p class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
